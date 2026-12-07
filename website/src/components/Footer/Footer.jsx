@@ -1,38 +1,60 @@
 import './Footer.css';
 
-const Footer = ({ onOpenWriting }) => {
-  return (
-    <footer className="footer">
-      <div className="footer-invitation">
-        <p className="section-eyebrow">Have something in mind?</p>
-        <a href="https://github.com/chinmay-sawant" target="_blank" rel="noopener noreferrer">Let’s build something<span aria-hidden="true"> ↗</span></a>
-      </div>
-      <div className="footer-top">
-        <div className="footer-links">
-          <button type="button" onClick={onOpenWriting} aria-haspopup="dialog">Writing ↗</button>
-          <a
-            href="https://github.com/chinmay-sawant"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            GitHub
-          </a>
+const Footer = () => (
+  <footer className="site-footer">
+    <div className="container">
+      <div className="footer-cta reveal">
+        <div>
+          <p className="footer-eyebrow">Get in touch</p>
+          <h2 className="footer-heading">
+            Building something in Go, distributed systems, or open source?
+          </h2>
+        </div>
+        <div className="footer-cta-actions">
           <a
             href="https://www.linkedin.com/in/chinmaysawant06"
             target="_blank"
             rel="noopener noreferrer"
+            className="btn btn-primary"
           >
-            LinkedIn
+            Connect on LinkedIn ↗
           </a>
-          <a href="https://github.com/chinmay-sawant" target="_blank" rel="noopener noreferrer">GitHub profile</a>
-          <a href="https://dev.to/chinmay-sawant" target="_blank" rel="noopener noreferrer">
-            Dev.to
+          <a
+            href="https://github.com/chinmay-sawant"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-secondary"
+          >
+            Follow on GitHub ↗
           </a>
         </div>
       </div>
-      <p className="footer-copy">© {new Date().getFullYear()} Chinmay Sawant</p>
-    </footer>
-  );
-};
+
+      <div className="footer-bottom">
+        <p className="footer-copy">
+          © {new Date().getFullYear()} Chinmay Sawant
+        </p>
+
+        <nav className="footer-links" aria-label="Social links">
+          <a href="https://github.com/chinmay-sawant" target="_blank" rel="noopener noreferrer">
+            GitHub
+          </a>
+          <a href="https://www.linkedin.com/in/chinmaysawant06" target="_blank" rel="noopener noreferrer">
+            LinkedIn
+          </a>
+          <a href="https://dev.to/chinmay-sawant" target="_blank" rel="noopener noreferrer">
+            Dev.to
+          </a>
+          <a href="https://x.com/chinmay_sawant_" target="_blank" rel="noopener noreferrer">
+            X
+          </a>
+          <a href="#top" className="footer-top-link">
+            Back to top ↑
+          </a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+);
 
 export default Footer;

@@ -2,36 +2,38 @@ import { useEffect, useState } from 'react';
 import GitHubStarsProvider from './context/GitHubStarsProvider';
 import { useTheme } from './hooks/useTheme';
 import { useReveal } from './hooks/useReveal';
-import { usePortfolioView } from './hooks/usePortfolioView';
+import { useScrollSpy } from './hooks/useScrollSpy';
 import Header from './components/Header/Header';
-import About from './components/About/About';
-import Experience from './components/Experience/Experience';
-import Skills from './components/Skills/Skills';
+import Hero from './components/Hero/Hero';
 import Projects from './components/Projects/Projects';
 import ProjectArchive from './components/Projects/ProjectArchive';
-import WritingWindow from './components/WritingWindow/WritingWindow';
-import Interests from './components/Interests/Interests';
+import Experience from './components/Experience/Experience';
+import Skills from './components/Skills/Skills';
+import WritingSection from './components/Writing/WritingSection';
+import About from './components/About/About';
 import Footer from './components/Footer/Footer';
+import CommandPalette from './components/CommandPalette/CommandPalette';
 import './App.css';
+
+const SECTION_IDS = ['work', 'projects', 'experience', 'stack', 'writing', 'about'];
 
 function App() {
   const { theme, toggleTheme } = useTheme();
-  const { view, navigate } = usePortfolioView();
-  const [writingOpen, setWritingOpen] = useState(() => window.location.hash === '#writing');
+  const activeSection = useScrollSpy(SECTION_IDS);
+  const [commandOpen, setCommandOpen] = useState(false);
+
   useReveal();
 
   useEffect(() => {
-    const syncWriting = () => setWritingOpen(window.location.hash === '#writing');
-    window.addEventListener('hashchange', syncWriting);
-    return () => window.removeEventListener('hashchange', syncWriting);
+    const onKeyDown = (event) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        setCommandOpen((open) => !open);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
-
-  const closeWriting = () => {
-    if (window.location.hash === '#writing') {
-      window.history.replaceState(window.history.state, '', `#${view}`);
-    }
-    setWritingOpen(false);
-  };
 
   return (
     <GitHubStarsProvider>
@@ -39,19 +41,32 @@ function App() {
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        <Header theme={theme} toggleTheme={toggleTheme} view={view} onNavigate={navigate}
-          onOpenWriting={() => setWritingOpen(true)} />
-        <div className="container">
-          <main id="main" className="main" tabIndex={-1}>
-            {view === 'about' && <><About onNavigate={navigate} /><Interests /></>}
-            {view === 'work' && <Projects />}
-            {view === 'projects' && <ProjectArchive />}
-            {view === 'stack' && <Skills />}
-            {view === 'experience' && <Experience />}
-          </main>
-          <Footer onOpenWriting={() => setWritingOpen(true)} />
-        </div>
-        <WritingWindow open={writingOpen} onClose={closeWriting} />
+
+        <Header
+          theme={theme}
+          toggleTheme={toggleTheme}
+          activeSection={activeSection}
+          onOpenCommand={() => setCommandOpen(true)}
+        />
+
+        <main id="main" className="main" tabIndex={-1}>
+          <Hero />
+          <Projects />
+          <ProjectArchive />
+          <Experience />
+          <Skills />
+          <WritingSection />
+          <About />
+        </main>
+
+        <Footer />
+
+        <CommandPalette
+          open={commandOpen}
+          onClose={() => setCommandOpen(false)}
+          theme={theme}
+          toggleTheme={toggleTheme}
+        />
       </div>
     </GitHubStarsProvider>
   );

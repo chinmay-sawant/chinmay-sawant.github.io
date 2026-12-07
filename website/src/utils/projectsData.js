@@ -21,14 +21,37 @@ export const projectsdata = {
   ],
   go: [
     {
-      title: 'goslop',
+      title: 'ownframe',
       description:
-        'Modern, fast static analyzer for the AI coding era. Detects low-context AI-generated code patterns and performance issues. Active development in Go; successor focus after deslop.',
+        'Build native desktop apps with HTML, CSS, and Go. Combines web UI ergonomics with a lightweight Go backend and native windowing.',
+      summary: 'Native apps with HTML, CSS, and Go.',
+      artwork: 'frame',
+      tags: ['Go', 'HTML & CSS', 'Desktop'],
+      installCmd: 'go get github.com/chinmay-sawant/ownframe',
+      snippet: 'ownframe run --app ./cmd/app',
       links: [
-        { text: 'source', url: 'https://github.com/chinmay-sawant/goslop' },
+        { text: 'source', url: 'https://github.com/chinmay-sawant/ownframe' },
+        { text: 'demo', url: 'https://chinmay-sawant.github.io/ownframe/' },
       ],
-      stars: 'chinmay-sawant/goslop',
+      stars: 'chinmay-sawant/ownframe',
       active: true,
+      featured: true,
+    },
+    {
+      title: 'own-code',
+      description:
+        'Dark desktop code viewer and review app in Go with a file explorer, in-place editor, diff review, git history, quick open, search, and Markdown preview.',
+      summary: 'Desktop code viewer and diff review in Go.',
+      artwork: 'editor',
+      tags: ['Go', 'Desktop', 'Git Diff'],
+      installCmd: 'go install github.com/chinmay-sawant/own-code@latest',
+      snippet: 'own-code .',
+      links: [
+        { text: 'source', url: 'https://github.com/chinmay-sawant/own-code' },
+      ],
+      stars: 'chinmay-sawant/own-code',
+      active: true,
+      featured: true,
     },
     {
       title: 'gopdfsuit',
@@ -37,6 +60,8 @@ export const projectsdata = {
       summary: 'Documents, on your terms.',
       artwork: 'document',
       tags: ['Go', 'PDF', 'WebAssembly'],
+      installCmd: 'go get github.com/chinmay-sawant/gopdfsuit',
+      snippet: 'gopdfsuit --template invoice.json --out invoice.pdf',
       links: [
         { text: 'source', url: 'https://github.com/chinmay-sawant/gopdfsuit' },
         { text: 'demo', url: 'https://chinmay-sawant.github.io/gopdfsuit/' },
@@ -52,6 +77,8 @@ export const projectsdata = {
       summary: 'HTML in. Pages out.',
       artwork: 'layout',
       tags: ['Go', 'HTML & CSS', 'Rendering'],
+      installCmd: 'go get github.com/chinmay-sawant/gowkhtmltopdf',
+      snippet: 'gowkhtmltopdf render report.html -o report.pdf',
       links: [
         { text: 'source', url: 'https://github.com/chinmay-sawant/gowkhtmltopdf' },
         { text: 'demo', url: 'https://chinmay-sawant.github.io/gowkhtmltopdf/' },
@@ -61,18 +88,26 @@ export const projectsdata = {
       featured: true,
     },
     {
+      title: 'goslop',
+      description:
+        'Fast static analyzer for the AI coding era. Flags low-context AI-generated code patterns and performance bugs across Go repositories.',
+      tags: ['Go', 'Static Analysis', 'AST'],
+      links: [
+        { text: 'source', url: 'https://github.com/chinmay-sawant/goslop' },
+      ],
+      stars: 'chinmay-sawant/goslop',
+      active: true,
+    },
+    {
       title: 'SpectrePS',
       description:
         'A Go library and CLI for PDF and PostScript subsets. Rasterize pages, rewrite documents, extract text and compare pixels with an independent graphics engine.',
-      summary: 'Inside the printed page.',
-      artwork: 'vector',
       tags: ['Go', 'PostScript', 'Graphics'],
       links: [
         { text: 'source', url: 'https://github.com/chinmay-sawant/spectrePS' },
       ],
       stars: 'chinmay-sawant/spectrePS',
       active: true,
-      featured: true,
     },
     {
       title: 'gomindmapper',
