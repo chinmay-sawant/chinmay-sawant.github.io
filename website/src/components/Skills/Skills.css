@@ -1,168 +1,58 @@
-.skills-primary {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  padding: 24px;
-  background: var(--bg-elevated);
+.stack-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.stack-card {
+  padding: 22px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  background: var(--bg-surface);
 }
 
-.skills-more {
-  margin-top: 24px;
-}
-
-.skills-more-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 14px;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius);
-  background: var(--bg-elevated);
-  font-family: var(--font-sans);
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--text-secondary);
-  cursor: pointer;
-  transition:
-    color 0.15s ease,
-    border-color 0.15s ease,
-    background-color 0.15s ease;
-}
-
-.skills-more-toggle:hover {
-  color: var(--text);
-  border-color: var(--accent);
-  background: var(--accent-muted);
-}
-
-.skills-more-toggle.is-open {
-  color: var(--text);
-  border-color: var(--accent);
-  background: var(--accent-muted);
-}
-
-.skills-more-toggle:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
-
-.skills-more-icon {
-  width: 16px;
-  height: 16px;
-  flex-shrink: 0;
-  color: var(--accent);
-  opacity: 0.95;
-}
-
-.skills-more-label {
-  letter-spacing: 0.01em;
-}
-
-.skills-more-count {
+.stack-group-title {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
-  color: var(--text);
-  padding: 2px 8px;
-  border: 1px solid var(--border-subtle);
-  border-radius: 999px;
-  background: var(--bg-subtle);
-  min-width: 1.75rem;
-  text-align: center;
-}
-
-.skills-more-toggle:hover .skills-more-count,
-.skills-more-toggle.is-open .skills-more-count {
-  border-color: transparent;
-  background: var(--bg-elevated);
-}
-
-.skills-more-chevron {
-  display: inline-block;
-  font-size: 11px;
-  margin-left: 2px;
-  transition: transform 0.2s var(--ease);
-  opacity: 0.75;
-}
-
-.skills-more-chevron.is-open {
-  transform: rotate(180deg);
-}
-
-.skills-also {
-  margin-top: 18px;
-  padding: 18px 16px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  background: var(--bg-elevated);
-}
-
-.skills-also[hidden] {
-  display: none;
-}
-
-.skills-groups {
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
-}
-
-.skill-group-label {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 500;
-  color: var(--text-tertiary);
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  margin-bottom: 10px;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 16px;
 }
 
-.skills-grid {
+.stack-pills {
+  list-style: none;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
 
-.skill-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 7px 12px;
-  font-size: 13px;
-  color: var(--text-secondary);
-  background: var(--bg-elevated);
+.stack-pill {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
-  transition: border-color 0.15s ease, color 0.15s ease;
-}
-
-.skill-tag:hover {
-  border-color: var(--border-subtle);
-  color: var(--text);
-}
-
-.skills-primary .skill-tag {
-  border-color: var(--border-subtle);
+  background: var(--bg-elevated);
   color: var(--text-secondary);
-  background: var(--bg);
-  padding: 10px 14px;
 }
 
-.skill-icon { width: 18px; height: 18px; }
-@media (max-width: 640px) { .skills-primary { padding: 18px; gap: 8px; } }
-
-.skills-primary .skill-tag:hover {
+.stack-pill.is-primary {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
   color: var(--text);
+  font-weight: 500;
 }
 
-.skills-also .skill-tag {
-  background: var(--bg-subtle);
+@media (max-width: 960px) {
+  .stack-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
-.skill-icon {
-  width: 14px;
-  height: 14px;
-  opacity: 0.85;
+@media (max-width: 600px) {
+  .stack-grid {
+    grid-template-columns: 1fr;
+  }
 }
