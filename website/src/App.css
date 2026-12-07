@@ -5,14 +5,12 @@ html {
 
 body {
   font-family: var(--font-sans);
-  font-size: 16px;
-  line-height: 1.6;
+  font-size: 17px;
+  line-height: 1.65;
   color: var(--text);
   background-color: var(--bg);
-  background-image:
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 64px 64px;
+  background-image: var(--ambient-glow);
+  background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
@@ -73,6 +71,8 @@ button {
 }
 
 .site {
+  position: relative;
+  z-index: 1;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -131,10 +131,10 @@ button {
 }
 
 .section-subtitle {
-  max-width: 540px;
-  font-size: 16px;
+  max-width: 620px;
+  font-size: 17px;
   color: var(--text-secondary);
-  line-height: 1.65;
+  line-height: 1.68;
 }
 
 /* Shared buttons */

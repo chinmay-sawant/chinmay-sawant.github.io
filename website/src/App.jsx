@@ -4,6 +4,7 @@ import { useTheme } from './hooks/useTheme';
 import { useReveal } from './hooks/useReveal';
 import { useScrollSpy } from './hooks/useScrollSpy';
 import Header from './components/Header/Header';
+import EmberCanvas from './components/Background/EmberCanvas';
 import Hero from './components/Hero/Hero';
 import Projects from './components/Projects/Projects';
 import ProjectArchive from './components/Projects/ProjectArchive';
@@ -37,6 +38,7 @@ function App() {
 
   return (
     <GitHubStarsProvider>
+      <EmberCanvas theme={theme} />
       <div className="site">
         <a href="#main" className="skip-link">
           Skip to content

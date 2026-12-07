@@ -29,6 +29,7 @@
   --status-live-soft: rgba(52, 211, 153, 0.12);
 
   /* Typography */
+  --font-signature: 'Fraunces', Georgia, serif;
   --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
@@ -46,8 +47,8 @@
   --duration-fast: 160ms;
   --duration-base: 260ms;
 
-  /* Subtle blueprint grid */
-  --grid-line: rgba(255, 255, 255, 0.03);
+  /* Subtle warm ambient glow */
+  --ambient-glow: radial-gradient(ellipse 70% 50% at 75% 0%, rgba(229, 169, 59, 0.08), transparent 70%);
 }
 
 body.light {
@@ -80,7 +81,7 @@ body.light {
   --status-live: #059669;
   --status-live-soft: rgba(5, 150, 105, 0.1);
 
-  --grid-line: rgba(20, 22, 26, 0.035);
+  --ambient-glow: radial-gradient(ellipse 70% 50% at 75% 0%, rgba(180, 83, 9, 0.06), transparent 70%);
 }
 
 *,
